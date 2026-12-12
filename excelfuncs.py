@@ -1,5 +1,12 @@
 import math
 def eh(inp, excelcommand = "int"):
+    # Rounds a number down to the nearest integer.
+    def int_(inn):
+        try:
+            return math.floor(float(inp))
+        except (ValueError, TypeError):
+            return "#VALUE!"
+        
     def bin_to_dec(inn):
         inn = str(inn)
         cou = 0
@@ -12,14 +19,11 @@ def eh(inp, excelcommand = "int"):
             else:
                 return "#VALUE!" 
         return ret
-    # End of function
+    # End of functions
     
     # Rounds a number down to the nearest integer.
     if excelcommand.lower() == "int":
-        try:
-            return math.floor(float(inp))
-        except (ValueError, TypeError):
-            return "#VALUE!"
+        return int_(inp)
     
     elif excelcommand.lower() == "sum":
         sum = 0
